@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="style10.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- LOGIN FORM -->
+    <div class="form-container sign-in-container">
+        <form action="#">
+            <h1>Sign In</h1>
+
+            <input type="email" placeholder="Email" />
+            <input type="password" placeholder="Password" />
+
+            <button>Login</button>
+
+            <p>
+                Don't have an account?
+                <b onclick="goToRegister()" style="cursor:pointer">Sign Up</b>
+            </p>
+        </form>
+    </div>
+
+    <!-- OVERLAY PANEL -->
+    <div class="overlay-container">
+        <div class="overlay">
+            <div class="overlay-panel overlay-left">
+                <h1>Hello Friend!</h1>
+                <p>Enter your personal details and start your journey with us</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+function goToRegister() {
+    window.location.href = "register10.html";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="az">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let user = {
+        name: "Nergiz",
+        age: 20,
+      };
+
+      localStorage.setItem("user", JSON.stringify(user));
+      let data = JSON.parse(localStorage.getItem(user));
+      console.log(data);
+
+      let input = document.getElementById("inp");
+      let p = document.getElementById("text");
+
+      input.addEventListener("input", () => {
+        p.textContent = input.value;
+      });
+
+      let btn = document.getElementById("btn");
+      let count = 0;
+
+      btn.addEventListener("click", () => {
+        count++;
+        console.log(count);
+      });
+
+      async function getData() {
+        let res = await fetch("https://dummyjson.com/products");
+        let data = await res.json();
+        console.log(data);
+      }
+      getData();
+
+      //   decleration
+      console.log(subtract(5, 2)); // 3
+
+      function subtract(a, b) {
+        return a - b;
+      }
+
+      //   #expression
+      const multiply = function (a, b) {
+        return a * b;
+      };
+
+      console.log(multiply(3, 4)); // 12
+
+      //  arrow function
+      const divide = (a, b) => a / b;
+
+      console.log(divide(10, 2)); // 5
+
+      // Immediately Invoked Function Expression (IIFE)
+      (function (a, b) {
+        console.log(a + b);
+      })(5, 10); // 15
+
+    //   Callback function — bu, başqa bir funksiyaya parametr kimi verilən funksiyadır.
+    function greet(name, callback) {
+    console.log("Hello, " + name);
+    callback();
+}
+
+function sayGoodbye() {
+    console.log("Goodbye!");
+}
+
+greet("Nərgiz", sayGoodbye);
+
+
+setTimeout(() => {
+    console.log("3 saniyə keçdi!");
+}, 3000);
+
+
+
+// Nested function — bir funksiyanın içində yaradılan başqa funksiyadır.
+function outer() {
+    console.log("Outer function başladı");
+
+    function inner() {
+        console.log("Inner function işləyir");
+    }
+
+    inner(); // inner function çağırılır
+}
+
+outer();
+
+
+// 1. DOM (Document Object Model)
+// Definition (Tərif)
+
+// DOM — veb səhifənin strukturunu obyektlər şəklində təmsil edən modeldir.
+
+// HTML sənədini JS ilə manipulyasiya etmək üçün istifadə olunur.
+
+// DOM vasitəsilə elementləri oxuya, dəyişdirə və ya silə bilərik.
+
+// Xüsusiyyətləri
+
+// Hər bir HTML elementi node (obyekt) kimi təmsil olunur.
+
+// Node-lar arasında tree strukturu (ağac strukturu) mövcuddur.
+
+// JS vasitəsilə dəyişikliklər birbaşa səhifəyə təsir edir.
+
+// Element seçmək
+const title = document.getElementById("title");
+
+// Mətn dəyişmək
+title.textContent = "Salam, Nərgiz!";
+
+// Stil dəyişmək
+title.style.color = "red";
+
+// Element əlavə etmək
+const p = document.createElement("p");
+p.textContent = "Yeni paragraf";
+document.body.appendChild(p);
+
+
+// 2. BOM (Browser Object Model)
+// Definition (Tərif)
+
+// BOM — veb brauzerin səhifə xaricindəki obyektləri (pəncərə, URL, tarixçə və s.) idarə etməyə imkan verən modeldir.
+
+// DOM səhifə elementləri ilə işləyir,
+
+// BOM isə brauzer pəncərəsi və alətlər ilə işləyir.
+
+// Əsas BOM obyektləri
+// Obyekt	İzah
+// window	Brauzer pəncərəsi, bütün BOM-un əsas obyekti
+// navigator	Brauzer haqqında məlumat
+// screen	Ekran ölçüsü və parametrləri
+// location	URL və səhifə ilə bağlı məlumat
+// history	Brauzer tarixçəsi
+// alert, confirm, prompt	Pop-up pəncərələr
+
+
+// forEach() - // Hər element üzərində əməliyyat aparır, amma heç nə qaytarmır.
+let numbers = [1,2,3];
+numbers.forEach(num => console.log(num * 2));
+// Output: 2 4 6
+
+// map()- Hər element üçün yeni array qaytarır.
+let numbers = [1,2,3];
+let doubled = numbers.map(num => num * 2);
+console.log(doubled); // [2,4,6]
+
+// filter()- Şərtə uyğun elementləri qaytarır.
+let numbers = [1,2,3,4,5];
+let even = numbers.filter(num => num % 2 === 0);
+console.log(even); // [2,4]
+
+// find()- Şərtə uyğun ilk elementi qaytarır.
+let numbers = [1,2,3,4];
+let firstEven = numbers.find(num => num % 2 === 0);
+console.log(firstEven); // 2
+
+// findIndex()- Şərtə uyğun elementin indeksini qaytarır.
+let numbers = [1,2,3,4];
+let index = numbers.findIndex(num => num > 2);
+console.log(index); // 2
+
+// concat()-İki və ya daha çox array-i birləşdirir.
+let arr1 = [1,2];
+let arr2 = [3,4];
+let combined = arr1.concat(arr2);
+console.log(combined); // [1,2,3,4]
+
+// slice()- Array-in müəyyən hissəsini qaytarır, orijinal array-i dəyişdirmir.
+let arr = [1,2,3,4,5];
+let part = arr.slice(1,4); 
+console.log(part); // [2,3,4]
+console.log(arr);  // [1,2,3,4,5]
+
+// splice()- Array-i dəyişdirir — element əlavə edir, silir və ya əvəz edir.
+let arr = [1,2,3,4,5];
+arr.splice(2, 1, 99); 
+console.log(arr); // [1,2,99,4,5]
+// 2-ci indeksdəki 3 silindi və 99 əlavə olundu
+
+
+// sort()- Array-i sıralayır. 
+let numbers = [3,1,4,2];
+numbers.sort((a,b) => a-b); // artan sıralama
+console.log(numbers); // [1,2,3,4]
+
+// reverse()- Array-i tərsinə çevirir.
+let arr = [1,2,3];
+arr.reverse();
+console.log(arr); // [3,2,1]
+
+// join()- Array elementlərini string olaraq birləşdirir.
+let arr = ["Salam","Nərgiz"];
+console.log(arr.join(" ")); // "Salam Nərgiz"
+
+
+
+
+// OOP-in 4 əsas prinsipi
+// 1. Encapsulation (Kapsulasiya)
+// Məlumatları gizlətmək və cəmləmək.
+// Data və metodlar obyektin içində saxlanılır.
+// Birbaşa dəyişmək olmur, metodlarla idarə olunur.
+
+Misal:
+class User {
+    #password; // gizli məlumat (private)
+
+    constructor(name, password) {
+        this.name = name;
+        this.#password = password;
+    }
+}
+
+// 2. Inheritance (İrsiyyət)- Bir class-ın başqa bir class-dan xüsusiyyətləri miras almasıdır.
+
+Misal:
+class Animal {
+    speak() {
+        console.log("Animal sound");
+    }
+}
+
+class Dog extends Animal {
+}
+
+// 3. Polymorphism (Çoxşəkillilik)- Eyni metodun müxtəlif class-larda fərqli şəkildə işləməsidir.
+
+Misal:
+
+class Animal {
+    speak() {
+        console.log("Sound...");
+    }
+}
+
+class Cat extends Animal {
+    speak() {
+        console.log("Meow");
+    }
+}
+
+// 4. Abstraction (Abstraksiya)- Gərəksiz detalları gizlətmək, yalnız lazımlı funksiyaları göstərmək.
+
+Misal:
+
+class Car {
+    start() {
+        // mühərrikin necə işə düşdüyünü gizlədir
+        console.log("Car started");
+    }
+}
+    </script>
+  </body>
+</html>
